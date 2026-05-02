@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smarter Banking Chatfin</title>
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+
+<style>
+/* Background + animation */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("https://thumbs.dreamstime.com/b/ai-powered-fintech-tools-seamless-online-banking-spline-drives-innovation-smart-assistants-to-optimize-finance-mobile-418289255.jpg") no-repeat center center fixed;
+    background-size: cover;
+    animation: zoomBg 20s infinite alternate;
+}
+
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* Overlay for readability */
+#wrapper {
+    background: rgba(0,0,0,0.7);
+    min-height: 100vh;
+    color: white;
+    padding: 20px;
+}
+
+/* Menu styles */
+#menu ul {
+    list-style: none;
+    padding: 0;
+}
+#menu ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+#menu ul li a {
+    color: yellow;
+    text-decoration: none;
+    font-weight: bold;
+}
+#menu ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Chat container */
+#chat-container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat history box */
+#chat-history {
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    padding: 15px;
+    height: 400px;
+    overflow-y: auto;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    color: #003366;
+    white-space: pre-wrap;
+    margin-bottom: 15px;
+}
+
+/* Chat input section */
+#chat-input {
+    display: flex;
+    gap: 10px;
+}
+#chat-input input[type="text"] {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+}
+#chat-input button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+#chat-input button:hover {
+    background: #0072ff;
+}
+
+/* Chat bubbles */
+.user-msg {
+    background: #00c6ff;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin: 5px 0;
+    text-align: right;
+    max-width: 70%;
+    align-self: flex-end;
+}
+.bot-msg {
+    background: #ffffffcc;
+    color: #003366;
+    padding: 8px 12px;
+    border-radius: 15px;
+    margin: 5px 0;
+    text-align: left;
+    max-width: 70%;
+    align-self: flex-start;
+}
+
+/* Smooth fade */
+#header, #menu, #chat-container {
+    animation: fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+<script>
+function sendMessage() {
+    var inputBox = document.getElementById("user-input");
+    var chatHistory = document.getElementById("chat-history");
+    var userText = inputBox.value.trim();
+    if (userText === "") return;
+
+    // Append user message
+    chatHistory.innerHTML += `<div class="user-msg">You: ${userText}</div>`;
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+
+    // Clear input
+    inputBox.value = "";
+
+    // Call Django API
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", `/ChatData?mytext=${encodeURIComponent(userText)}`, true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            var botReply = xhr.responseText.replace("Chatbot: ", "");
+            chatHistory.innerHTML += `<div class="bot-msg">${botReply}</div>`;
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+    }
+    xhr.send();
+}
+
+// Allow Enter key to send message
+document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("user-input").addEventListener("keypress", function(e){
+        if(e.key === "Enter") sendMessage();
+    });
+});
+</script>
+</head>
+
+<body>
+<div id="wrapper">
+    <div id="header">
+        <center><h2 style="color:yellow;">Smarter Banking Chatfin 💡</h2></center>
+    </div>
+
+    <div id="menu">
+        <ul><center>
+            <li><a href="{% url 'TextChatbot' %}"> Chatbot</a></li>
+            <li><a href="{% url 'ApplyLoan' %}">Loan</a></li>
+            <li><a href="{% url 'ViewStatus' %}"> Loan Status</a></li>
+            <li><a href="{% url 'index' %}">Logout</a></li>
+        </center></ul>
+    </div>
+
+    <center><font color="red">{{ data|safe }}</font></center>
+
+    <div id="chat-container">
+        <div id="chat-history"></div>
+        <div id="chat-input">
+            <input type="text" id="user-input" placeholder="Type your message here..." />
+            <button type="button" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

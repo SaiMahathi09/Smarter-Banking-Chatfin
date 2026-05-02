@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<title>Smarter Banking Chatfin</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+
+<style>
+/* 🔥 Animated Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+
+    background: url("https://thumbs.dreamstime.com/b/ai-powered-fintech-tools-seamless-online-banking-spline-drives-innovation-smart-assistants-to-optimize-finance-mobile-418289255.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    animation: zoomBg 20s infinite alternate;
+}
+
+/* Zoom animation */
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* Dark overlay */
+#wrapper {
+    background: rgba(0,0,0,0.7);
+    min-height: 100vh;
+    color: white;
+}
+
+/* Fade effect */
+#header, #menu, form {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Inputs styling */
+input {
+    padding: 6px;
+    border-radius: 5px;
+}
+
+/* Force white text */
+font {
+    color: white !important;
+}
+</style>
+
+<script>
+function validate(formObj)
+{
+    if(formObj.t1.value.length==0)
+    {
+        alert("Please Enter User ID");
+        formObj.t1.focus();
+        return false;
+    }
+    if(formObj.t2.value.length==0)
+    {
+        alert("Please Enter Password");
+        formObj.t2.focus();
+        return false;
+    }
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+<div id="wrapper">
+
+	<div id="header">
+		<div id="logo">
+			<center><font size="4">Smarter Banking Chatfin</font></center>
+		</div>
+	</div>
+
+	<div id="menu">
+		<ul><center>
+			<li><a href="{% url 'index' %}"><font>Home</font></a></li>
+			<li><a href="{% url 'AdminLogin' %}"><font>Admin </font></a></li>
+			<li><a href="{% url 'UserLogin' %}"><font>User </font></a></li>
+			<li><a href="{% url 'Signup' %}"><font>Signup</font></a></li>
+		</center></ul>
+	</div>
+
+	<br/>
+
+	<center>
+<form name="f1" method="post" action="{% url 'UserLoginAction' %}" onsubmit="return validate(this);">
+{% csrf_token %}
+
+<!-- 🔥 FIXED VISIBLE TITLE -->
+<h3 style="
+    color: #ffffff;
+    font-size: 32px;
+    text-shadow: 0 0 10px #00c6ff, 0 0 20px #0072ff;
+    letter-spacing: 2px;
+">
+    <b> Login</b>
+</h3>
+
+<font color="red"><center>{{ data|safe }}</center></font>
+
+<table align="center">
+<tr>
+    <td><b>Username</b></td>
+    <td><input type="text" name="t1" size="30"/></td>
+</tr>
+
+<tr>
+    <td><b>Password</b></td>
+    <td><input type="password" name="t2" size="30"/></td>
+</tr>
+
+<tr>
+    <td></td>
+    <td><input type="submit" value="Login"></td>
+</tr>
+</table>
+
+</form>
+</center>
+
+<br/><br/>
+
+</div>
+</body>
+</html>

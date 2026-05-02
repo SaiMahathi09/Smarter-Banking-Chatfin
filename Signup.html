@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Smarter Banking Chatfin</title>
+
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+
+<style>
+
+/* 🔥 Background Animation */
+body {
+    margin: 0;
+    font-family: Arial;
+
+    background: url("https://thumbs.dreamstime.com/b/ai-powered-fintech-tools-seamless-online-banking-spline-drives-innovation-smart-assistants-to-optimize-finance-mobile-418289255.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    animation: zoomBg 20s infinite alternate;
+}
+
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* 🌙 Overlay */
+#wrapper {
+    background: rgba(0,0,0,0.75);
+    min-height: 100vh;
+    color: white;
+}
+
+/* 🔷 Header */
+#header {
+    text-align: center;
+    padding: 20px;
+    font-size: 26px;
+    color: yellow;
+}
+
+/* 🔷 Menu */
+#menu ul {
+    text-align: center;
+    padding: 10px;
+}
+
+#menu li {
+    display: inline;
+    margin: 0 15px;
+}
+
+#menu a {
+    text-decoration: none;
+    color: yellow;
+    font-size: 16px;
+}
+
+/* 🌟 Attractive Title */
+.signup-title {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 15px;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: bold;
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    text-shadow: 
+        0 0 10px #00c6ff,
+        0 0 20px #0072ff;
+
+    box-shadow: 
+        0 0 10px rgba(0,198,255,0.5),
+        0 0 20px rgba(0,114,255,0.4);
+
+    animation: glowTitle 2s infinite alternate;
+}
+
+@keyframes glowTitle {
+    from { box-shadow: 0 0 10px rgba(0,198,255,0.5); }
+    to { box-shadow: 0 0 25px rgba(0,114,255,0.8); }
+}
+
+/* 💎 Form Glass Card */
+.form-box {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    margin: auto;
+    margin-top: 20px;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* ✨ Input Fields */
+input {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    width: 95%;
+    margin-bottom: 10px;
+}
+
+/* 🚀 Button */
+input[type="submit"] {
+    background: #00c6ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #0072ff;
+}
+
+</style>
+
+<script>
+function validate(formObj)
+{
+    if(formObj.t1.value.length==0)
+    {
+        alert("Please Enter User ID");
+        return false;
+    }
+    if(formObj.t2.value.length==0)
+    {
+        alert("Please Enter Password");
+        return false;
+    }
+    if(formObj.t3.value.length==0)
+    {
+        alert("Please Enter Contact No");
+        return false;
+    }
+    if(isNaN(formObj.t3.value)){
+        alert("Please enter valid contact number");
+        return false;
+    }
+    if(formObj.t4.value.length==0)
+    {
+        alert("Please Enter Email ID");
+        return false;
+    }
+
+    var filter = /^([a-zA-Z0-9_\.\-])+\@(gmail+\.)+(com)+$/;
+    if (!filter.test(formObj.t4.value)) {
+        alert('Enter valid Gmail address');
+        return false;
+    }
+
+    if(formObj.t5.value.length==0)
+    {
+        alert("Please Enter Address");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- Header -->
+    <div id="header">
+        Smarter Banking Chatfin
+    </div>
+
+    <!-- Menu -->
+    <div id="menu">
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'AdminLogin' %}"> Admin</a></li>
+            <li><a href="{% url 'UserLogin' %}"> user</a></li>
+            <li><a href="{% url 'Signup' %}">Signup</a></li>
+        </ul>
+    </div>
+
+    <br/>
+
+    <!-- Title -->
+    <center>
+        <h3 class="signup-title"> Signup</h3>
+    </center>
+
+    <!-- Form -->
+    <div class="form-box">
+    <form name="f1" method="post" action="{% url 'SignupAction' %}" onsubmit="return validate(this);">
+    {% csrf_token %}
+
+    <font color="red"><center>{{ data|safe }}</center></font>
+
+    <b>Username</b><br/>
+    <input type="text" name="t1"/>
+
+    <b>Password</b><br/>
+    <input type="password" name="t2"/>
+
+    <b>Contact No</b><br/>
+    <input type="text" name="t3"/>
+
+    <b>Email ID</b><br/>
+    <input type="text" name="t4"/>
+
+    <b>Address</b><br/>
+    <input type="text" name="t5"/>
+
+    <br/>
+    <center>
+        <input type="submit" value="Signup">
+    </center>
+
+    </form>
+    </div>
+
+</div>
+
+</body>
+</html>

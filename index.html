@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smarter Banking Chatfin</title>
+<meta charset="utf-8">
+
+<style>
+
+/* 🔥 Animated Background */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: url("https://thumbs.dreamstime.com/b/ai-powered-fintech-tools-seamless-online-banking-spline-drives-innovation-smart-assistants-to-optimize-finance-mobile-418289255.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    animation: zoomBg 20s infinite alternate;
+}
+
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* 🌙 Overlay */
+.overlay {
+    background: rgba(0,0,0,0.65);
+    height: 100vh;
+}
+
+/* 🔷 Navbar */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 15px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background: #00c6ff;
+    color: black;
+    transform: scale(1.1);
+}
+
+/* 💡 Center Content */
+.content {
+    text-align: center;
+    margin-top: 120px;
+    color: white;
+
+    /* ✅ FLEX CENTER FIX */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🌟 ATTRACTIVE TITLE */
+.content h1 {
+    font-size: 55px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+
+    text-shadow: 
+        0 0 10px #ffffff,
+        0 0 20px #00c6ff,
+        0 0 40px #0072ff;
+
+    animation: glowText 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+    from {
+        text-shadow: 
+            0 0 10px #ffffff,
+            0 0 20px #00c6ff,
+            0 0 30px #0072ff;
+    }
+    to {
+        text-shadow: 
+            0 0 20px #ffffff,
+            0 0 30px #00c6ff,
+            0 0 50px #0072ff;
+    }
+}
+
+/* Subtitle */
+.content p {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #ddd;
+}
+
+/* 🚀 Button */
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #00c6ff;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    display: block;
+}
+
+/* Hover */
+.btn:hover {
+    background: #0072ff;
+    transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- 🔷 NAVBAR -->
+    <div class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'AdminLogin' %}">Admin</a>
+        <a href="{% url 'UserLogin' %}">User</a>
+        <a href="{% url 'Signup' %}">Signup</a>
+    </div>
+
+    <!-- 💡 CONTENT -->
+    <div class="content">
+        <h1>Smarter Banking Chatfin</h1>
+        <p>Next-generation AI banking assistant for faster, smarter services</p>
+
+        <!-- ✅ CENTERED BUTTON -->
+        <a href="{% url 'UserLogin' %}">
+            <button class="btn">Get Started 🚀</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

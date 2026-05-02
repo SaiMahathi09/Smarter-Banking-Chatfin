@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<title>Smarter Banking Chatfin</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+
+<style>
+/* 🔥 Animated Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+
+    background: url("https://thumbs.dreamstime.com/b/ai-powered-fintech-tools-seamless-online-banking-spline-drives-innovation-smart-assistants-to-optimize-finance-mobile-418289255.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    animation: zoomBg 20s infinite alternate;
+}
+
+/* Zoom animation */
+@keyframes zoomBg {
+    0% { background-size: 100%; }
+    100% { background-size: 110%; }
+}
+
+/* Overlay for clarity */
+#wrapper {
+    background: rgba(0,0,0,0.6);
+    min-height: 100vh;
+    color: white;
+}
+
+/* Smooth fade animation */
+#header, #menu, #splash {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Improve menu visibility */
+#menu ul li a {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Content text */
+font {
+    color: white !important;
+}
+</style>
+
+</head>
+
+<body>
+<div id="wrapper">
+	<div id="header">
+		<div id="logo">
+			<center><font size="4" color="yellow">Smarter Banking Chatfin</font></center>
+		</div>
+		<div id="slogan"></div>
+	</div>
+
+	<div id="menu">
+	<ul><center>
+			<li class="first current_page_item"><a href="{% url 'TextChatbot' %}"><font color="yellow">Chatbot</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'ApplyLoan' %}"><font color="yellow"> Loan</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'ViewStatus' %}"><font color="yellow"> Loan Status</font></a></li>
+			<li class="first current_page_item"><a href="{% url 'index' %}"><font color="yellow">Logout</font></a></li>
+	</center></ul>
+	<br class="clearfix" />
+	</div>
+
+		<br/>
+
+	<font size="" color="black">
+		<center>{{ data|safe }}</center>
+	</font>
+	<br/>
+
+</div>
+</body>
+</html>
